@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEEPPINK Desk — CANLI (PAPER)</title>
+<style>
+@font-face{font-family:Inter;src:url("fonts/Inter-Variable.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono-Variable.ttf") format("truetype");font-weight:100 800;font-style:normal;font-display:swap}
+:root{
+  --bg:#0a0e13; --panel:rgba(16,22,28,.78); --node:#10171d;
+  --cyan:#00e5ff; --green:#22e07a; --red:#ff4d5e; --orange:#ffa726; --gold:#f0c35a;
+  --text:#e8f1f5; --muted:#8b9aa6; --dim:#2a3640; --pink:#FF1493;
+  --line:rgba(0,229,255,.22); --pinkline:rgba(255,20,147,.35);
+  --sans:Inter,"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);overflow:hidden}
+body{
+  background:
+    radial-gradient(1100px 520px at 12% -8%, rgba(255,20,147,.10), transparent 55%),
+    radial-gradient(900px 480px at 110% 110%, rgba(0,229,255,.07), transparent 50%),
+    linear-gradient(180deg,#0b1016 0%,#0a0e13 100%);
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+.shell{position:relative;z-index:1;height:100vh;width:100%;padding:0;display:flex;flex-direction:column}
+
+/* ticker */
+.tape{flex:0 0 26px;display:flex;align-items:center;overflow:hidden;position:relative;
+  background:linear-gradient(90deg,rgba(255,20,147,.12),rgba(0,229,255,.06) 40%,rgba(255,20,147,.10));
+  border-bottom:1px solid var(--pinkline);font-family:var(--mono);font-size:11px;letter-spacing:.02em}
+.tape::before,.tape::after{content:"";position:absolute;top:0;bottom:0;width:36px;z-index:2;pointer-events:none}
+.tape::before{left:0;background:linear-gradient(90deg,#0b0e13,transparent)}
+.tape::after{right:0;background:linear-gradient(270deg,#0b0e13,transparent)}
+.tape-track{display:flex;width:max-content;animation:ticker 36s linear infinite;will-change:transform}
+.tape-track span{padding:0 28px;white-space:nowrap;color:var(--muted)}
+.tape-track b{color:var(--text);font-weight:700}
+.tape-track .up{color:var(--green)} .tape-track .dn{color:var(--red)}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* header */
+.head{flex:0 0 66px;display:flex;align-items:center;gap:12px;padding:6px 22px 6px 16px;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.title{font-size:26px;font-weight:800;letter-spacing:.1em;color:var(--pink);
+  text-shadow:0 0 16px rgba(255,20,147,.7),0 0 2px rgba(255,20,147,.9);line-height:1}
+.sub{font-size:9px;letter-spacing:.18em;color:var(--muted);font-family:var(--mono);margin-top:2px}
+.livebox{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 1.5s ease-in-out infinite}
+.dot.off{background:var(--red);box-shadow:0 0 8px var(--red);animation:none}
+.live-lab{font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--green)}
+.live-lab.off{color:var(--red)}
+.stamp{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.stats{flex:1;display:flex;gap:7px;justify-content:flex-end;min-width:0;flex-wrap:nowrap;padding-right:2px}
+.stat{min-width:0;padding:5px 11px;border-radius:10px;
+  background:linear-gradient(180deg,rgba(20,28,36,.9),rgba(12,16,20,.8));
+  border:1px solid var(--line);box-shadow:0 0 12px rgba(0,229,255,.05)}
+.stat .k{font-size:9px;letter-spacing:.08em;color:var(--muted);font-weight:600;white-space:nowrap}
+.stat .v{font-family:var(--mono);font-size:14px;font-weight:700;line-height:1.15;margin-top:1px;white-space:nowrap}
+.stat .hint{font-size:8px;color:var(--muted);letter-spacing:.02em;margin-top:1px;white-space:nowrap;font-weight:500}
+.stat-cd .k{letter-spacing:.06em}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:700;
+  letter-spacing:.04em;border:1px solid;font-family:var(--mono);white-space:nowrap}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.82)}}
+@keyframes dppulse{0%,100%{box-shadow:0 0 8px rgba(255,20,147,.35)}50%{box-shadow:0 0 22px rgba(255,20,147,.8)}}
+@keyframes dpflow{to{stroke-dashoffset:-16}}
+@keyframes arriveL{from{transform:translateX(18px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes arriveR{from{transform:translateX(-18px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes flashUp{0%{background:rgba(34,224,122,.28)}100%{background:transparent}}
+@keyframes flashDn{0%{background:rgba(255,77,94,.28)}100%{background:transparent}}
+.flash-up{animation:flashUp .7s ease-out}
+.flash-dn{animation:flashDn .7s ease-out}
+
+/* layout */
+.mid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1.16fr .84fr;gap:10px;padding:8px 16px 8px}
+.bot{flex:0 0 236px;min-height:0;display:grid;grid-template-columns:232px minmax(0,1.62fr) minmax(0,.88fr) minmax(0,.82fr);gap:10px;padding:0 16px 14px}
+.panel{background:linear-gradient(180deg,rgba(22,30,38,.82),rgba(12,16,21,.78));
+  border:1px solid var(--line);box-shadow:0 0 0 1px rgba(255,20,147,.06),0 8px 28px rgba(0,0,0,.28);
+  border-radius:14px;padding:9px 11px;min-width:0;min-height:0;display:flex;flex-direction:column;backdrop-filter:blur(10px)}
+.h{font-size:10px;letter-spacing:.14em;color:var(--cyan);margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;flex:0 0 auto;align-items:baseline;white-space:nowrap}
+.h em{font-style:normal;color:var(--muted);letter-spacing:.04em;font-weight:500;overflow:hidden;text-overflow:ellipsis}
+
+/* ring */
+.ring{position:relative;display:grid;grid-template-columns:37% 26% 37%;grid-template-rows:repeat(5,1fr);flex:1;min-height:0}
+.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.flow{stroke-dasharray:3 5;animation:dpflow 1.3s linear infinite}
+.cell{display:flex;align-items:center;min-width:0;padding:2px 4px;z-index:1}
+.node{width:100%;height:calc(100% - 2px);max-height:62px;border-radius:999px;padding:5px 11px;background:linear-gradient(180deg,#151d24,#0e1419);
+  border:1px solid var(--dim);display:flex;flex-direction:column;justify-content:center;gap:1px;overflow:hidden;
+  transition:border-color .25s ease,box-shadow .25s ease,opacity .25s ease,background .25s ease}
+.node.no{opacity:.55;background:linear-gradient(180deg,#10161b,#0b1014);border-color:#1a2228}
+.node.no .nn,.node.no .nm{color:#5c6a74 !important}
+.cell.L.arrive .node{animation:arriveL .45s ease-out}
+.cell.R.arrive .node{animation:arriveR .45s ease-out}
+.nn{display:flex;justify-content:space-between;gap:4px;font-size:9.5px;font-weight:700;letter-spacing:.04em;white-space:nowrap;overflow:hidden}
+.nm{font-size:10px;font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.center{grid-column:2;grid-row:1 / span 5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;z-index:1;min-width:0}
+.core{width:min(100%,132px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 32%,#1a0a14,#0b1217 62%);
+  border:2px solid var(--pink);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:dppulse 2.4s ease-in-out infinite}
+
+/* lists */
+.rows{display:flex;flex-direction:column;gap:3px;overflow:hidden;flex:1;min-height:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 72px auto;gap:8px;align-items:center;padding:5px 8px;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s}
+.row:hover{background:rgba(0,229,255,.05)}
+.term{background:rgba(6,10,14,.72);border:1px solid rgba(255,255,255,.04);border-radius:10px;padding:7px 8px;overflow:auto;flex:1;min-height:0;font-family:var(--mono);font-size:11px;line-height:1.4}
+.feed-row{display:grid;grid-template-columns:36px 40px minmax(0,1fr);gap:6px;align-items:start;padding:2px 0}
+.feed-row .msg{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.tag{display:inline-block;border-radius:4px;padding:0 4px;font-size:9px;font-weight:800;letter-spacing:.06em;border:1px solid}
+.posgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;flex:1;min-height:0;align-content:start;overflow:hidden}
+.pcard{border:1px solid var(--dim);border-radius:10px;padding:6px 8px 6px;background:linear-gradient(180deg,#141b21,#0f1419);min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:2px}
+.pcard .symrow{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0}
+.pcard .sym{font-family:var(--mono);font-weight:800;font-size:12px;letter-spacing:0;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pcard .pp{font-family:var(--mono);font-weight:800;font-size:15px;line-height:1.1;margin:0 0 2px}
+.pcard .sltp{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:9px;gap:3px;white-space:nowrap}
+.bar{margin:5px 0 4px !important}
+.bar{position:relative;height:7px;border-radius:5px;background:linear-gradient(90deg,rgba(255,77,94,.25),var(--dim) 40%,rgba(34,224,122,.2));margin:6px 0 5px;overflow:hidden;flex:0 0 auto}
+.bar > i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.bar > b{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;box-shadow:0 0 4px #fff;border-radius:1px}
+.muted{color:var(--muted);font-family:var(--mono);font-size:10px}
+
+/* bakıye — in-flow bottom-left column, not a fixed overlay */
+.bal-panel{justify-content:center;padding:14px 16px 13px;
+  background:linear-gradient(180deg,rgba(22,14,20,.94),rgba(12,12,16,.92));
+  border:1.5px solid #FF1493;
+  box-shadow:0 0 22px rgba(255,20,147,.38),0 0 0 1px rgba(0,229,255,.10)}
+.bal-panel .lab{font-size:11px;letter-spacing:.2em;color:var(--pink);font-weight:800}
+.bal-panel .eq{font-size:48px;font-weight:800;font-family:var(--mono);line-height:.95;color:var(--text);
+  text-shadow:0 0 18px rgba(255,20,147,.28);margin:8px 0 2px;letter-spacing:-.02em}
+.bal-panel .start{font-size:13px;font-family:var(--mono);color:var(--muted);margin-top:8px}
+.bal-panel .pnl{font-size:14px;font-family:var(--mono);font-weight:700;margin-top:3px}
+
+@media (prefers-reduced-motion:reduce){
+  .core,.flow,.dot,.tape-track,.cell .node{animation:none!important}
+  .flash-up,.flash-dn{animation:none}
+}
+
+/* phone/narrow: stack panels. Does not apply at 1280x800. */
+@media (max-width: 900px){
+  html,body{height:auto;min-height:100%;overflow:auto;overflow-x:hidden;-webkit-text-size-adjust:100%}
+  .shell{height:auto;min-height:100vh}
+  .head{flex:0 0 auto;flex-wrap:wrap;height:auto;align-items:flex-start;padding:8px 12px;gap:8px}
+  .stats{flex-wrap:wrap;justify-content:flex-start;flex:1 1 100%;width:100%}
+  .stat{flex:1 1 auto}
+  .mid{grid-template-columns:1fr;flex:0 0 auto;min-height:0;padding:8px 12px}
+  .bot{grid-template-columns:1fr;flex:0 0 auto;height:auto;min-height:0;padding:0 12px 20px}
+  .posgrid{grid-template-columns:1fr;overflow:visible}
+  .rows{overflow:visible}
+  .panel{overflow:visible}
+  .bal-panel .eq{font-size:36px}
+  .feed-row .msg{white-space:normal}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="tape" aria-hidden="true"><div class="tape-track" id="tape"></div></div>
+
+  <div class="head">
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="17" fill="none" stroke="#FF1493" stroke-width="2.2"/>
+        <circle cx="20" cy="20" r="6" fill="#FF1493"/>
+        <path d="M8 32 L32 8" stroke="#00e5ff" stroke-width="2"/>
+      </svg>
+      <div>
+        <div class="title">DEEPPINK</div>
+        <div class="sub">10 AJAN · 1 DEEPPINK</div>
+      </div>
+    </div>
+    <span class="pill" style="color:#FF1493;border-color:#FF1493">PAPER</span>
+    <div class="livebox">
+      <span class="dot" id="dot"></span>
+      <span class="live-lab" id="liveLab">CANLI</span>
+      <span class="stamp" id="stamp">son güncelleme —</span>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <div class="mid">
+    <div class="panel">
+      <div class="h"><span>OYLAMA HALKASI</span><em>7/10 gerekir · RUG SHIELD son oy + veto</em></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;flex:0 0 auto">
+        <span id="statusLine" style="font-family:var(--mono);font-size:12px"></span>
+        <span class="pill" id="votePill">VOTE</span>
+      </div>
+      <div class="ring" id="ring"></div>
+    </div>
+    <div class="panel">
+      <div class="h"><span>İZLEME LİSTESİ</span><em>tıkla: halkada göster</em></div>
+      <div class="rows" id="watch"></div>
+      <div class="muted" id="gates" style="margin-top:5px;flex:0 0 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+    </div>
+  </div>
+
+  <div class="bot">
+    <div class="panel bal-panel" id="balFixed" aria-label="Bakiye">
+      <div class="lab">BAKİYE</div>
+      <div class="eq" id="balEq">—</div>
+      <div class="start" id="balStart">Başlangıç: $100.00</div>
+      <div class="pnl" id="balPnl">PNL: —</div>
+    </div>
+    <div class="panel">
+      <div class="h"><span id="posHead">AÇIK POZİSYONLAR 0/3</span><em>SL -12% · TP +15–60% · 15dk</em></div>
+      <div class="posgrid" id="pos"></div>
+    </div>
+    <div class="panel">
+      <div class="h"><span>BAKİYE · 24S</span><span id="curvePnl" style="font-family:var(--mono);font-style:normal"></span></div>
+      <div style="flex:1;min-height:0" id="chart"></div>
+      <div class="muted" id="curveMeta" style="margin-top:3px;display:flex;gap:10px;flex-wrap:wrap"></div>
+    </div>
+    <div class="panel">
+      <div class="h"><span>CANLI AKIŞ</span><em>en yeni altta</em></div>
+      <div class="term" id="term"></div>
+      <div class="muted" id="foot" style="margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+const C = { cyan:"#00e5ff", green:"#22e07a", red:"#ff4d5e", orange:"#ffa726", gold:"#f0c35a", text:"#e8f1f5", grey:"#8b9aa6", dim:"#2a3640", pink:"#FF1493" };
+const AG = ["NEW PAIRS","VOLUME SPIKE","WHALE TRACKER","HOLDER CHECK","ENTRY TIMER","SIZER","MOMENTUM/TREND","TAKE PROFIT","STOP GUARD","RUG SHIELD"];
+const DISP = [0,1,2,3,4, 9,5,6,7,8];
+let selSym = null, lastFeedLen = 0, DATA = null, liveOk = false;
+let voteSig = "", tapeSig = "";
+const shown = { eq: null, pnl: null, pos: {} };
+
+function money(n){ return "$" + (Number(n)||0).toFixed(2); }
+function sgn(n,d){ n=Number(n)||0; return (n>=0?"+":"") + n.toFixed(d==null?2:d); }
+function px(n){
+  n=Number(n)||0;
+  if (n>=1) return n.toFixed(4);
+  if (n>=0.0001) return Number(n.toPrecision(4)).toString();
+  return n.toExponential(2);
+}
+function dur(m){ m=Number(m)||0; if(m<60) return m+" dk"; return Math.floor(m/60)+" sa "+(m%60)+" dk"; }
+function hm(t){ if(!t) return "—"; const i=String(t).indexOf("T"); return i>=0 ? t.slice(i+1,i+6) : t; }
+function esc(s){ return String(s??"").replace(/[&<>"']/g, ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch])); }
+function stOf(c){
+  if(!c) return {col:C.grey, text:"watching", pill:"—", n:null, bought:false, vetoed:false};
+  const vetoed = c.dec==="VETO" || c.decision==="VETO";
+  const bought = c.dec==="BOUGHT" || c.decision==="BOUGHT";
+  const n = c.n!=null?c.n:c.vote_n;
+  const col = bought?C.green : vetoed?C.red : n>=6?C.orange : C.grey;
+  const text = bought?"bought" : vetoed?"blocked" : n>=6?"checking" : "watching";
+  const pill = bought?"BOUGHT "+n+"/10" : vetoed?"BLOCKED" : n>=6?"CHECK "+n+"/10" : "watching "+n+"/10";
+  return {col,text,pill,bought,vetoed,n};
+}
+function flash(el, up){
+  if(!el) return;
+  el.classList.remove("flash-up","flash-dn");
+  void el.offsetWidth;
+  el.classList.add(up?"flash-up":"flash-dn");
+}
+function animateNum(el, next, fmt, duration){
+  const prev = shown[el.id];
+  if (prev==null || !isFinite(prev) || !isFinite(next) || prev===next){
+    el.textContent = fmt(next);
+    shown[el.id] = next;
+    return;
+  }
+  flash(el, next>=prev);
+  const t0 = performance.now(), from = prev, span = next-from, durMs = duration||450;
+  shown[el.id] = next;
+  function step(t){
+    const k = Math.min(1, (t-t0)/durMs);
+    const e = 1-Math.pow(1-k,3);
+    el.textContent = fmt(from + span*e);
+    if (k<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function spark(vals, up){
+  if(!vals || vals.length<2) return "";
+  const lo=Math.min(...vals), hi=Math.max(...vals), span=hi-lo||1;
+  const pts=vals.map((v,i)=>(i/(vals.length-1))*64+1 + "," + (18-((v-lo)/span)*14)).join(" ");
+  const last=vals[vals.length-1];
+  const area="1,18 "+pts+" 65,18";
+  const col = up?C.green:C.red;
+  return `<svg width="72" height="20" viewBox="0 0 66 20" aria-hidden="true">
+    <defs><linearGradient id="sg${up?1:0}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+    <polygon points="${area}" fill="url(#sg${up?1:0})"/>
+    <polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.5" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+function renderRing(cand, agents, animate){
+  const names = (agents && agents.length===10) ? agents : AG;
+  const votes = (cand && cand.votes) || [];
+  const st = stOf(cand);
+  const sym = cand ? (cand.sym||cand.symbol) : "—";
+  document.getElementById("statusLine").innerHTML =
+    `<span style="color:${st.col}">DEEPPINK → ${esc(st.text)} $${esc(sym)}</span>`;
+  const vp = document.getElementById("votePill");
+  vp.style.color = st.col; vp.style.borderColor = st.col;
+  vp.textContent = cand ? `VOTE: $${sym} ${st.n}/10` : "VOTE";
+
+  const lines = DISP.map((vi, slot) => {
+    const left = slot<5, row = left?slot:slot-5;
+    const y = (row+0.5)*20;
+    const vote = votes[vi] || {};
+    const yes = !!(vote.v===1 || vote.vote===true);
+    const isRug = vi===9, block = isRug && st.vetoed;
+    const stroke = block?C.red : yes?C.cyan : C.dim;
+    const cls = (yes && !block) ? 'class="flow"' : "";
+    return `<line x1="${left?38:62}" y1="${y}" x2="50" y2="50" stroke="${stroke}" stroke-width="${block?2.8:1.1}" stroke-opacity="${yes?0.85:0.85}" vector-effect="non-scaling-stroke" ${cls}/>`;
+  }).join("");
+
+  const nodes = DISP.map((vi, slot) => {
+    const left = slot<5, row = left?slot:slot-5;
+    const vote = votes[vi] || {};
+    const yes = !!(vote.v===1 || vote.vote===true);
+    const isRug = vi===9;
+    const border = isRug && !yes ? C.red : yes ? "rgba(34,224,122,.7)" : C.dim;
+    const col = yes?C.green : isRug?C.red : C.grey;
+    const msg = vote.m || vote.msg || "";
+    const cls = "cell " + (left?"L":"R") + (animate?" arrive":"");
+    return `<div class="${cls}" style="grid-column:${left?1:3};grid-row:${row+1}">
+      <div class="node ${yes?"":"no"}" style="border-color:${border};border-width:${isRug?2:1}px;opacity:${(!yes&&isRug)?1:undefined};box-shadow:${isRug&&!yes?'0 0 12px rgba(255,77,94,.4)':(yes?'0 0 8px rgba(34,224,122,.18)':'none')}">
+        <div class="nn" style="color:${col}"><span style="overflow:hidden;text-overflow:ellipsis">${esc(names[vi])}</span><span>${yes?"EVET":"HAYIR"}</span></div>
+        <div class="nm" style="color:${yes?C.text:C.grey}">${esc(msg)}</div>
+      </div></div>`;
+  }).join("");
+
+  const extra = st.vetoed
+    ? `<span class="pill" style="color:${C.red};border-color:${C.red}">BLOCK $${esc(sym)}</span>`
+    : st.bought
+      ? `<span class="pill" style="color:${C.green};border-color:${C.green}">BUY $${esc(sym)}</span>`
+      : "";
+  document.getElementById("ring").innerHTML =
+    `<svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none">${lines}</svg>${nodes}
+     <div class="center">
+       <div class="core">
+         <div style="font-size:8px;font-weight:800;color:var(--pink);letter-spacing:.08em;text-shadow:0 0 8px rgba(255,20,147,.7)">DEEPPINK</div>
+         <div style="font-size:22px;font-weight:800;font-family:var(--mono);color:${st.col}">${st.n!=null?st.n+"/10":"—"}</div>
+       </div>${extra}
+     </div>`;
+}
+
+function renderWatch(cands, sel){
+  const el = document.getElementById("watch");
+  if(!cands.length){ el.innerHTML = `<div class="muted">filtreyi geçen aday yok</div>`; return; }
+  el.innerHTML = cands.map((c,i) => {
+    const st = stOf(c);
+    const sym = c.sym||c.symbol;
+    const sparkVals = c.spark||[];
+    const up = sparkVals.length>1 ? sparkVals[sparkVals.length-1] >= sparkVals[0] : true;
+    const on = (sel && ((sel.mint&&sel.mint===c.mint) || (sel.sym||sel.symbol)===sym) && (!sel.mint || sel.mint===c.mint)) || (!sel && i===0);
+    const bg = on ? "rgba(0,229,255,.07)" : "transparent";
+    const bd = on ? "rgba(0,229,255,.55)" : "transparent";
+    return `<div class="row" data-i="${i}" style="border-color:${bd};background:${bg}">
+      <div style="min-width:0">
+        <div style="font-family:var(--mono);font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">$${esc(sym)}</div>
+        <div class="muted">likit $${Math.round((c.liq||0)/1000)}k</div>
+      </div>
+      ${spark(sparkVals, up)}
+      <span class="pill" style="color:${st.col};border-color:${st.col}">${esc(st.pill)}</span>
+    </div>`;
+  }).join("");
+  el.querySelectorAll(".row").forEach(row => {
+    row.addEventListener("click", () => {
+      const i = +row.getAttribute("data-i");
+      selSym = cands[i].mint || (cands[i].sym||cands[i].symbol);
+      paint();
+    });
+  });
+}
+
+function renderPos(pos){
+  document.getElementById("posHead").textContent = `AÇIK POZİSYONLAR ${pos.length}/3`;
+  const el = document.getElementById("pos");
+  if(!pos.length){ el.innerHTML = `<div class="muted">açık pozisyon yok</div>`; return; }
+  el.innerHTML = pos.map(p => {
+    const span = (p.tp - p.sl) || 1;
+    const fr = Math.max(0, Math.min(1, (p.last - p.sl)/span));
+    const en = Math.max(0, Math.min(1, (p.entry - p.sl)/span));
+    const up = p.pnl_pct >= 0;
+    const col = up?C.green:C.red;
+    const raised = p.sl >= p.entry - p.entry*1e-9;
+    const id = "ppnl_"+String(p.symbol||p.sym);
+    return `<div class="pcard">
+      <div class="symrow"><div class="sym">$${esc(p.symbol||p.sym)}</div>${raised?`<span class="pill" style="color:${C.cyan};border-color:${C.cyan};font-size:8px">STOP ↑</span>`:""}</div>
+      <div class="pp" id="${id}" style="color:${col}">${sgn(p.pnl_pct,2)}%</div>
+      <div class="muted">${px(p.entry)} → ${px(p.last)}</div>
+      <div class="muted">$${Number(p.size||0).toFixed(2)} · ${dur(p.mins||0)}</div>
+      <div class="bar"><i style="width:${fr*100}%;background:${col}"></i><b style="left:${en*100}%"></b></div>
+      <div class="sltp">
+        <span style="color:${C.red}">SL ${px(p.sl)}</span>
+        <span style="color:${C.green}">TP +${Number(p.tp_pct||0).toFixed(0)}%</span>
+      </div>
+    </div>`;
+  }).join("");
+  pos.forEach(p => {
+    const id = "ppnl_"+String(p.symbol||p.sym);
+    const prev = shown.pos[id];
+    const elp = document.getElementById(id);
+    if (elp && prev!=null && Math.abs(prev-p.pnl_pct)>=0.05) flash(elp, p.pnl_pct>=prev);
+    shown.pos[id] = p.pnl_pct;
+  });
+}
+
+function renderCurve(D){
+  const pts = D.equity_points || D.curve || [];
+  const start = D.start_balance || D.start || 100;
+  const pnl = D.pnl_pct!=null?D.pnl_pct:((D.equity/start-1)*100);
+  const col = pnl>=0?C.green:C.red;
+  const cp = document.getElementById("curvePnl");
+  cp.style.color = col;
+  cp.textContent = `${sgn(pnl)}% başlangıçtan`;
+  document.getElementById("curveMeta").innerHTML =
+    `<span>nakit ${money(D.cash)}</span><span>kapanan ${D.closed_count||D.closed||0}</span><span>veto ${D.vetoCount|| (D.veto_list||[]).length || 0}</span>`;
+  if(pts.length<1){ document.getElementById("chart").innerHTML=""; return; }
+  const curve = pts.map(p => ({l: hm(p.t||p.l), v: Number(p.equity!=null?p.equity:p.v)}));
+  if(curve[0].v!==start) curve.unshift({l: hm(D.period_start)||curve[0].l, v:start});
+  const vs = curve.map(p=>p.v);
+  const hiMark = Math.max(...vs);
+  const lo=Math.min(...vs,start), hi=Math.max(...vs,start);
+  const pad=(hi-lo)*0.18||1, yMin=lo-pad, yMax=hi+pad;
+  const W=340, H=168;
+  const X=i=>16+(i/Math.max(curve.length-1,1))*(W-28);
+  const Y=v=>8+(1-(v-yMin)/(yMax-yMin))*(H-28);
+  const line=curve.map((p,i)=>X(i)+","+Y(p.v)).join(" ");
+  const area=`${X(0)},${H-20} ${line} ${X(curve.length-1)},${H-20}`;
+  const last=curve[curve.length-1];
+  const hwY = Y(hiMark);
+  document.getElementById("chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block">
+    <defs>
+      <linearGradient id="eqFill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${C.cyan}" stop-opacity=".32"/>
+        <stop offset="1" stop-color="${C.cyan}" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <line x1="16" x2="${W-12}" y1="${Y(start)}" y2="${Y(start)}" stroke="${C.grey}" stroke-dasharray="4 4" stroke-width="1"/>
+    <text x="${W-12}" y="${Y(start)-4}" text-anchor="end" font-size="9" fill="${C.grey}" font-family="JetBrains Mono,monospace">$100 başlangıç</text>
+    ${hiMark>start+0.2?`<line x1="16" x2="${W-12}" y1="${hwY}" y2="${hwY}" stroke="${C.gold}" stroke-dasharray="3 3" stroke-width="1" stroke-opacity=".85"/>
+    <text x="16" y="${hwY-4}" font-size="9" fill="${C.gold}" font-family="JetBrains Mono,monospace">ZİRVE ${money(hiMark)}</text>`:""}
+    <polygon points="${area}" fill="url(#eqFill)"/>
+    <polyline points="${line}" fill="none" stroke="${C.cyan}" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="${X(curve.length-1)}" cy="${Y(last.v)}" r="3.6" fill="${C.cyan}" style="filter:drop-shadow(0 0 4px ${C.cyan})"/>
+    <text x="${X(curve.length-1)-6}" y="${Y(last.v)-8}" text-anchor="end" font-size="10" fill="${C.text}" font-family="JetBrains Mono,monospace">${money(last.v)}</text>
+    <text x="16" y="${H-6}" font-size="9" fill="${C.grey}" font-family="JetBrains Mono,monospace">${esc(curve[0].l)}</text>
+    <text x="${W-12}" y="${H-6}" text-anchor="end" font-size="9" fill="${C.grey}" font-family="JetBrains Mono,monospace">${esc(last.l)} (Maputo)</text>
+  </svg>`;
+}
+
+const TAGS = {
+  buy:  {l:"AL",   c:C.green},
+  sell: {l:"SAT",  c:C.red},
+  block:{l:"VETO", c:C.red},
+  tick: {l:"TICK", c:C.cyan},
+  check:{l:"KONT", c:C.orange},
+  info: {l:"STOP", c:C.grey}
+};
+function renderFeed(D){
+  const term = document.getElementById("term");
+  const stick = (term.scrollHeight - term.scrollTop - term.clientHeight) < 48;
+  const feed = D.feed || [];
+  const lines = [`<div class="muted">Başlangıç $100.00 · PAPER (gerçek para yok)</div>`];
+  for(const f of feed){
+    const raw = String(f.x||"").replace(/ ?Rug Shield NO -> skip 24h/,"").replace(/, skip 24h/,"");
+    const tag = TAGS[f.k] || {l: (f.k||"").toUpperCase().slice(0,4) || "·", c:C.grey};
+    let col = tag.c;
+    if(f.k==="sell" && (raw.indexOf("PnL -")>=0 || raw.indexOf("PnL $-")>=0)) col = C.red;
+    else if(f.k==="sell") col = C.green;
+    const parts = raw.split(" > ");
+    lines.push(`<div class="feed-row">
+      <span style="color:${C.grey}">${esc(f.t)}</span>
+      <span class="tag" style="color:${tag.c};border-color:${tag.c}">${tag.l}</span>
+      <span class="msg" style="color:${col}">${esc(parts[0])}${parts.length>1?`<div style="color:${C.red}">&gt; ${esc(parts[1])}</div>`:""}</span>
+    </div>`);
+  }
+  term.innerHTML = lines.join("");
+  if(stick || feed.length!==lastFeedLen) term.scrollTop = term.scrollHeight;
+  lastFeedLen = feed.length;
+}
+
+function endLabel(t){
+  if(!t) return "09 Ara 01:30";
+  try{
+    const d=new Date(t);
+    const mon=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
+    return `${String(d.getDate()).padStart(2,"0")} ${mon[d.getMonth()]} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+  }catch(e){ return t; }
+}
+function nextCloseMs(){
+  const ms = 15*60*1000;
+  const n = Date.now();
+  return Math.ceil((n+1)/ms)*ms - n;
+}
+function fmtCd(ms){
+  const s = Math.max(0, Math.floor(ms/1000));
+  return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+}
+
+function renderStats(D){
+  const start = D.start_balance||D.start||100;
+  const eq = D.equity, pnl = D.pnl_pct!=null?D.pnl_pct:((eq/start-1)*100);
+  const pnlUsd = eq-start;
+  const col = pnl>=0?C.green:C.red;
+  const closed = D.closed_count||D.closed||0;
+  const wins = D.wins||0;
+  const wr = closed? (wins/closed*100).toFixed(0)+"%" : "—";
+  const open = (D.positions||[]).length;
+  document.getElementById("stats").innerHTML = `
+    <div class="stat"><div class="k">ÖZKAYNAK</div><div class="v" id="statEq">${money(eq)}</div></div>
+    <div class="stat"><div class="k">PNL</div><div class="v" id="statPnl" style="color:${col}">${(pnlUsd>=0?"+":"-")+"$"+Math.abs(pnlUsd).toFixed(2)} (${sgn(pnl)}%)</div></div>
+    <div class="stat"${closed?"":' title="henüz kapanış yok"'}><div class="k">KAZANÇ</div><div class="v">${wr}</div>${closed?"":'<div class="hint">henüz kapanış yok</div>'}</div>
+    <div class="stat"><div class="k">İŞLEM</div><div class="v">${closed}</div></div>
+    <div class="stat"><div class="k">AÇIK</div><div class="v" style="color:var(--cyan)">${open}/3</div></div>
+    <div class="stat stat-cd"><div class="k">15DK KAPANIŞ</div><div class="v" id="cd">${fmtCd(nextCloseMs())}</div></div>`;
+  animateNum(document.getElementById("statEq"), eq, money, 500);
+}
+
+function renderTape(D){
+  const bits = [];
+  (D.positions||[]).forEach(p => {
+    const up = p.pnl_pct>=0;
+    bits.push(`<span><b>$${esc(p.symbol)}</b> ${px(p.last)} <span class="${up?"up":"dn"}">${sgn(p.pnl_pct,1)}%</span></span>`);
+  });
+  (D.candidates||[]).forEach(c => {
+    const sym=c.symbol||c.sym;
+    if ((D.positions||[]).some(p=>p.symbol===sym)) return;
+    const sp=c.spark||[];
+    const up = sp.length>1 ? sp[sp.length-1]>=sp[0] : true;
+    bits.push(`<span><b>$${esc(sym)}</b> ${c.price?px(c.price):""} <span class="${up?"up":"dn"}">${c.vote_n||c.n||0}/10 ${esc(c.decision||c.dec||"")}</span></span>`);
+  });
+  const html = bits.join("") || `<span>DEEPPINK PAPER · izleme bekleniyor</span>`;
+  if (html===tapeSig) return;
+  tapeSig = html;
+  const el = document.getElementById("tape");
+  el.innerHTML = html + html; // seamless loop
+}
+
+function paint(){
+  const D = DATA; if(!D) return;
+  const start = D.start_balance||D.start||100;
+  const eq = D.equity;
+  const pnl = D.pnl_pct!=null?D.pnl_pct:((eq/start-1)*100);
+  const pnlUsd = eq-start;
+  const col = pnl>=0?C.green:C.red;
+
+  animateNum(document.getElementById("balEq"), eq, money, 550);
+  document.getElementById("balStart").textContent = "Başlangıç: $100.00";
+  const signedUsd = (pnlUsd>=0?"+":"-") + "$" + Math.abs(pnlUsd).toFixed(2);
+  const pnlEl = document.getElementById("balPnl");
+  const prevP = shown.pnl;
+  pnlEl.style.color = col;
+  pnlEl.textContent = "PNL: " + signedUsd + " (" + sgn(pnl) + "%)";
+  if (prevP!=null && Math.abs(pnlUsd-prevP)>=0.01) flash(pnlEl, pnlUsd>=prevP);
+  shown.pnl = pnlUsd;
+
+  document.getElementById("stamp").textContent = "son güncelleme " + hm(D.updated) + " (Maputo)";
+  renderStats(D);
+  renderTape(D);
+
+  const cands = (D.candidates||[]).map(c => Object.assign({sym:c.symbol, n:c.vote_n, dec:c.decision}, c));
+  let sel = cands.find(c => (c.mint&&c.mint===selSym) || (c.sym||c.symbol)===selSym) || cands[0] || D.lead;
+  const sig = JSON.stringify((sel&&sel.votes)||[]);
+  const animate = sig!==voteSig;
+  voteSig = sig;
+  renderRing(sel, D.ring_agents_order, animate);
+  renderWatch(cands, sel);
+  document.getElementById("gates").textContent = (sel && sel.gates) || "";
+  const pos = (D.positions||[]).map(p => Object.assign({sym:p.symbol, tpPct:p.tp_pct, pnlPct:p.pnl_pct, n:p.vote_n}, p));
+  renderPos(pos);
+  renderCurve(D);
+  renderFeed(D);
+  document.getElementById("foot").textContent =
+    `güncelleme ${hm(D.updated)} Maputo · döngü #${D.cycles||0} · bitiş ${endLabel(D.period_end)}` +
+    (D.source==="stale" ? " · fiyat bekleniyor" : "");
+}
+
+function setLive(ok){
+  liveOk = ok;
+  document.getElementById("dot").classList.toggle("off", !ok);
+  document.getElementById("liveLab").classList.toggle("off", !ok);
+  document.getElementById("liveLab").textContent = ok ? "CANLI" : "BAĞLANTI YOK";
+}
+
+async function pull(){
+  const bust = "?t=" + Date.now();
+  try{
+    const [liveR, deskR] = await Promise.all([
+      fetch("live.json"+bust, {cache:"no-store"}).catch(()=>null),
+      fetch("desk.json"+bust, {cache:"no-store"}).catch(()=>null)
+    ]);
+    let live=null, desk=null;
+    if(liveR && liveR.ok) live = await liveR.json();
+    if(deskR && deskR.ok) desk = await deskR.json();
+    if(!live && !desk) throw new Error("no data");
+    DATA = live || desk;
+    if(live && desk && (!live.candidates || !live.candidates.length) && desk.candidates)
+      DATA = Object.assign({}, desk, live, {candidates: desk.candidates, lead: desk.lead});
+    setLive(true);
+    paint();
+  }catch(e){
+    setLive(false);
+  }
+}
+
+pull();
+setInterval(pull, 15000);
+setInterval(() => {
+  const el = document.getElementById("cd");
+  if (el) el.textContent = fmtCd(nextCloseMs());
+}, 1000);
+</script>
+</body>
+</html>
