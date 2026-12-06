@@ -490,5 +490,7 @@
    "equity": 250.0
   }
  ],
- "notes": []
+ "notes": [],
+ "max_open": 5,
+ "buy_pct": 0.15
 }
