@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T00:24:02+02:00",
+ "updated": "2026-12-07T00:25:03+02:00",
  "tz": "Africa/Maputo (UTC+2)",
  "mode": "PAPER",
  "start_balance": 250.0,
@@ -7,9 +7,11 @@
  "cash": 250.0,
  "pnl_pct": 0.0,
  "halted": false,
+ "max_open": 5,
+ "buy_pct": 0.15,
  "period_start": "2026-12-07T00:19:00+02:00",
  "period_end": null,
- "cycles": 5,
+ "cycles": 6,
  "lead": {
   "spark": [
    0.002255,
@@ -37,6 +39,10 @@
    ],
    [
     1796595842,
+    0.002255
+   ],
+   [
+    1796595902,
     0.002255
    ]
   ],
@@ -132,6 +138,10 @@
     ],
     [
      1796595842,
+     0.002255
+    ],
+    [
+     1796595902,
      0.002255
     ]
    ],
@@ -466,6 +476,14 @@
    "vote_n": 4,
    "dec": "NO BUY",
    "text": "$PUMP VOTE 4/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T00:25:03+02:00",
+   "type": "VOTE",
+   "sym": "PUMP",
+   "vote_n": 4,
+   "dec": "NO BUY",
+   "text": "$PUMP VOTE 4/10 NO BUY need 7"
   }
  ],
  "equity_points": [
@@ -488,9 +506,11 @@
   {
    "t": "2026-12-07T00:24:02+02:00",
    "equity": 250.0
+  },
+  {
+   "t": "2026-12-07T00:25:03+02:00",
+   "equity": 250.0
   }
  ],
- "notes": [],
- "max_open": 5,
- "buy_pct": 0.15
+ "notes": []
 }
