@@ -204,7 +204,7 @@ body::before{
       <div class="pnl" id="balPnl">PNL: —</div>
     </div>
     <div class="panel">
-      <div class="h"><span id="posHead">AÇIK POZİSYONLAR 0/3</span><em>SL -12% · TP +15–60% · 15dk</em></div>
+      <div class="h"><span id="posHead">AÇIK POZİSYONLAR 0/5</span><em>SL -12% · TP +15–60% · 15dk</em></div>
       <div class="posgrid" id="pos"></div>
     </div>
     <div class="panel">
@@ -372,7 +372,8 @@ function renderWatch(cands, sel){
 }
 
 function renderPos(pos){
-  document.getElementById("posHead").textContent = `AÇIK POZİSYONLAR ${pos.length}/3`;
+  const maxOpen = D.max_open || 5;
+  document.getElementById("posHead").textContent = `AÇIK POZİSYONLAR ${pos.length}/${maxOpen}`;
   const el = document.getElementById("pos");
   if(!pos.length){ el.innerHTML = `<div class="muted">açık pozisyon yok</div>`; return; }
   el.innerHTML = pos.map(p => {
@@ -512,7 +513,7 @@ function renderStats(D){
     <div class="stat"><div class="k">PNL</div><div class="v" id="statPnl" style="color:${col}">${(pnlUsd>=0?"+":"-")+"$"+Math.abs(pnlUsd).toFixed(2)} (${sgn(pnl)}%)</div></div>
     <div class="stat"${closed?"":' title="henüz kapanış yok"'}><div class="k">KAZANÇ</div><div class="v">${wr}</div>${closed?"":'<div class="hint">henüz kapanış yok</div>'}</div>
     <div class="stat"><div class="k">İŞLEM</div><div class="v">${closed}</div></div>
-    <div class="stat"><div class="k">AÇIK</div><div class="v" style="color:var(--cyan)">${open}/3</div></div>
+    <div class="stat"><div class="k">AÇIK</div><div class="v" style="color:var(--cyan)">${open}/${D.max_open||5}</div></div>
     <div class="stat stat-cd"><div class="k">15DK KAPANIŞ</div><div class="v" id="cd">${fmtCd(nextCloseMs())}</div></div>`;
   animateNum(document.getElementById("statEq"), eq, money, 500);
 }
