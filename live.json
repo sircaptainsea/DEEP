@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-07T18:15:06+02:00",
+ "updated": "2026-12-07T18:17:21+02:00",
  "source": "cycle",
  "ok": true,
  "tz": "Africa/Maputo (UTC+2)",
  "mode": "PAPER",
  "start_balance": 250.0,
- "equity": 290.17,
+ "equity": 290.59,
  "cash": 170.35,
- "pnl_pct": 16.07,
+ "pnl_pct": 16.24,
  "halted": false,
  "max_open": 5,
  "buy_pct": 0.15,
  "period_start": "2026-12-07T00:19:00+02:00",
  "period_end": null,
- "cycles": 45,
+ "cycles": 49,
  "lead": {
   "spark": [
-   0.021473118279569894,
-   0.02121984911274041,
-   0.020024064975433672,
-   0.02001002004008016,
-   0.01997
+   0.021409531933041903,
+   0.021159114857744996,
+   0.02024397620727896,
+   0.020160642570281124,
+   0.02008
   ],
   "hist": [
    [
@@ -154,14 +154,30 @@
    [
     1796660102,
     0.01997
+   ],
+   [
+    1796660162,
+    0.01997
+   ],
+   [
+    1796660162,
+    0.01997
+   ],
+   [
+    1796660162,
+    0.01997
+   ],
+   [
+    1796660240,
+    0.02008
    ]
   ],
   "gates": "LP 100% | dev 0.0% | top10 17% | mint off | frz off",
   "symbol": "neet",
   "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
-  "price": 0.01997,
-  "liq": 1134280.36,
-  "fdv": 19966601.0,
+  "price": 0.02008,
+  "liq": 1137533.13,
+  "fdv": 20081288.0,
   "pair": "5wNu5QhdpRGrL37ffcd6TMMqZugQgxwafgz477rShtHy",
   "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy",
   "vote_n": 6,
@@ -179,7 +195,7 @@
    {
     "agent": "WHALE TRACKER",
     "vote": true,
-    "msg": "WHL b/s2.62 $105 YES"
+    "msg": "WHL b/s2.54 $107 YES"
    },
    {
     "agent": "HOLDER CHECK",
@@ -189,27 +205,27 @@
    {
     "agent": "ENTRY TIMER",
     "vote": false,
-    "msg": "ENT h1-0% m5-0% NO"
+    "msg": "ENT h1-1% m5-0% NO"
    },
    {
     "agent": "SIZER",
     "vote": true,
-    "msg": "SIZ $1134k 6%fdv YES"
+    "msg": "SIZ $1138k 6%fdv YES"
    },
    {
     "agent": "MOMENTUM/TREND",
     "vote": false,
-    "msg": "MOM 1h-0 6h-6 NO"
+    "msg": "MOM 1h-1 6h-5 NO"
    },
    {
     "agent": "TAKE PROFIT",
     "vote": false,
-    "msg": "TP 1h0% 6h6% NO"
+    "msg": "TP 1h1% 6h5% NO"
    },
    {
     "agent": "STOP GUARD",
     "vote": true,
-    "msg": "STP dLiq-1% L/F6 YES"
+    "msg": "STP dLiq+0% L/F6 YES"
    },
    {
     "agent": "RUG SHIELD",
@@ -223,11 +239,11 @@
  "candidates": [
   {
    "spark": [
-    0.021473118279569894,
-    0.02121984911274041,
-    0.020024064975433672,
-    0.02001002004008016,
-    0.01997
+    0.021409531933041903,
+    0.021159114857744996,
+    0.02024397620727896,
+    0.020160642570281124,
+    0.02008
    ],
    "hist": [
     [
@@ -361,14 +377,30 @@
     [
      1796660102,
      0.01997
+    ],
+    [
+     1796660162,
+     0.01997
+    ],
+    [
+     1796660162,
+     0.01997
+    ],
+    [
+     1796660162,
+     0.01997
+    ],
+    [
+     1796660240,
+     0.02008
     ]
    ],
    "gates": "LP 100% | dev 0.0% | top10 17% | mint off | frz off",
    "symbol": "neet",
    "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
-   "price": 0.01997,
-   "liq": 1134280.36,
-   "fdv": 19966601.0,
+   "price": 0.02008,
+   "liq": 1137533.13,
+   "fdv": 20081288.0,
    "pair": "5wNu5QhdpRGrL37ffcd6TMMqZugQgxwafgz477rShtHy",
    "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy",
    "vote_n": 6,
@@ -386,7 +418,7 @@
     {
      "agent": "WHALE TRACKER",
      "vote": true,
-     "msg": "WHL b/s2.62 $105 YES"
+     "msg": "WHL b/s2.54 $107 YES"
     },
     {
      "agent": "HOLDER CHECK",
@@ -396,27 +428,27 @@
     {
      "agent": "ENTRY TIMER",
      "vote": false,
-     "msg": "ENT h1-0% m5-0% NO"
+     "msg": "ENT h1-1% m5-0% NO"
     },
     {
      "agent": "SIZER",
      "vote": true,
-     "msg": "SIZ $1134k 6%fdv YES"
+     "msg": "SIZ $1138k 6%fdv YES"
     },
     {
      "agent": "MOMENTUM/TREND",
      "vote": false,
-     "msg": "MOM 1h-0 6h-6 NO"
+     "msg": "MOM 1h-1 6h-5 NO"
     },
     {
      "agent": "TAKE PROFIT",
      "vote": false,
-     "msg": "TP 1h0% 6h6% NO"
+     "msg": "TP 1h1% 6h5% NO"
     },
     {
      "agent": "STOP GUARD",
      "vote": true,
-     "msg": "STP dLiq-1% L/F6 YES"
+     "msg": "STP dLiq+0% L/F6 YES"
     },
     {
      "agent": "RUG SHIELD",
@@ -429,11 +461,221 @@
   },
   {
    "spark": [
-    0.01832344959292391,
-    0.018760934444787485,
-    0.018651524452629423,
-    0.018430896774845818,
-    0.01823
+    6.998784933171324e-05,
+    0.004537474679270763,
+    0.005091551963631771,
+    0.004199125182253697,
+    0.004032
+   ],
+   "hist": [
+    [
+     1796623353,
+     0.00517
+    ],
+    [
+     1796623382,
+     0.005175
+    ],
+    [
+     1796623442,
+     0.005086
+    ],
+    [
+     1796623521,
+     0.005163
+    ],
+    [
+     1796626030,
+     0.004155
+    ],
+    [
+     1796626082,
+     0.004084
+    ],
+    [
+     1796628422,
+     0.003761
+    ],
+    [
+     1796628440,
+     0.003761
+    ],
+    [
+     1796628482,
+     0.003787
+    ],
+    [
+     1796628542,
+     0.003804
+    ],
+    [
+     1796628746,
+     0.003871
+    ],
+    [
+     1796640054,
+     0.004473
+    ],
+    [
+     1796640122,
+     0.004536
+    ],
+    [
+     1796640287,
+     0.004696
+    ],
+    [
+     1796642178,
+     0.004588
+    ],
+    [
+     1796642222,
+     0.004602
+    ],
+    [
+     1796642282,
+     0.004641
+    ],
+    [
+     1796642564,
+     0.004358
+    ],
+    [
+     1796659623,
+     0.004248
+    ],
+    [
+     1796659682,
+     0.004269
+    ],
+    [
+     1796659682,
+     0.004269
+    ],
+    [
+     1796659742,
+     0.004252
+    ],
+    [
+     1796659742,
+     0.004252
+    ],
+    [
+     1796659802,
+     0.004319
+    ],
+    [
+     1796659803,
+     0.004319
+    ],
+    [
+     1796659862,
+     0.004306
+    ],
+    [
+     1796659922,
+     0.004096
+    ],
+    [
+     1796659982,
+     0.004187
+    ],
+    [
+     1796660042,
+     0.004245
+    ],
+    [
+     1796660102,
+     0.004063
+    ],
+    [
+     1796660162,
+     0.004058
+    ],
+    [
+     1796660162,
+     0.004058
+    ],
+    [
+     1796660162,
+     0.004058
+    ],
+    [
+     1796660240,
+     0.004032
+    ]
+   ],
+   "gates": "LP 100% | dev 0.0% | top10 21% | mint off | frz off",
+   "symbol": "LAURA",
+   "mint": "HaPNBJRytrx27CxZAppiFPbP5JAHzSXHAXfiHKhhpump",
+   "price": 0.004032,
+   "liq": 140594.82,
+   "fdv": 4032371.0,
+   "pair": "bFFhKc4dHsiBBzgC4NkGWoWvmTQBJkq2NXTFS73PAHN",
+   "url": "https://dexscreener.com/solana/bffhkc4dhsibbzgc4nkgwowvmtqbjkq2nxtfs73pahn",
+   "vote_n": 5,
+   "votes": [
+    {
+     "agent": "NEW PAIRS",
+     "vote": true,
+     "msg": "NEW 16h old YES"
+    },
+    {
+     "agent": "VOLUME SPIKE",
+     "vote": false,
+     "msg": "VOL x0.4 $3087k NO"
+    },
+    {
+     "agent": "WHALE TRACKER",
+     "vote": false,
+     "msg": "WHL b/s1.91 $9 NO"
+    },
+    {
+     "agent": "HOLDER CHECK",
+     "vote": true,
+     "msg": "HLD 5.1k t1 2% YES"
+    },
+    {
+     "agent": "ENTRY TIMER",
+     "vote": false,
+     "msg": "ENT h1-21% m5-4% NO"
+    },
+    {
+     "agent": "SIZER",
+     "vote": false,
+     "msg": "SIZ $141k 3%fdv NO"
+    },
+    {
+     "agent": "MOMENTUM/TREND",
+     "vote": false,
+     "msg": "MOM 1h-21 6h-11 NO"
+    },
+    {
+     "agent": "TAKE PROFIT",
+     "vote": true,
+     "msg": "TP 1h21% 6h11% YES"
+    },
+    {
+     "agent": "STOP GUARD",
+     "vote": true,
+     "msg": "STP dLiq-0% L/F3 YES"
+    },
+    {
+     "agent": "RUG SHIELD",
+     "vote": true,
+     "msg": "RUG all gates ok YES"
+    }
+   ],
+   "decision": "NO BUY",
+   "why": "need 7"
+  },
+  {
+   "spark": [
+    0.018289762522450608,
+    0.018817369879889127,
+    0.018648896123715536,
+    0.018416557821762283,
+    0.01833
    ],
    "hist": [
     [
@@ -587,14 +829,30 @@
     [
      1796660102,
      0.01823
+    ],
+    [
+     1796660162,
+     0.01823
+    ],
+    [
+     1796660162,
+     0.01823
+    ],
+    [
+     1796660162,
+     0.01823
+    ],
+    [
+     1796660240,
+     0.01833
     ]
    ],
    "gates": "LP 100% | dev 0.0% | top10 15% | mint off | frz off",
    "symbol": "CATE",
    "mint": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
-   "price": 0.01823,
-   "liq": 1233179.51,
-   "fdv": 17580214.0,
+   "price": 0.01833,
+   "liq": 1236622.28,
+   "fdv": 17678425.0,
    "pair": "HMzvsEEmtzHhvZNw9uwbaG85HCTmFnkbhzUx16cy7ca3",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3",
    "vote_n": 4,
@@ -607,12 +865,12 @@
     {
      "agent": "VOLUME SPIKE",
      "vote": false,
-     "msg": "VOL x0.5 $379k NO"
+     "msg": "VOL x0.5 $378k NO"
     },
     {
      "agent": "WHALE TRACKER",
      "vote": false,
-     "msg": "WHL b/s1.95 $60 NO"
+     "msg": "WHL b/s1.97 $62 NO"
     },
     {
      "agent": "HOLDER CHECK",
@@ -622,12 +880,12 @@
     {
      "agent": "ENTRY TIMER",
      "vote": false,
-     "msg": "ENT h1-2% m5-1% NO"
+     "msg": "ENT h1-2% m5-0% NO"
     },
     {
      "agent": "SIZER",
      "vote": true,
-     "msg": "SIZ $1233k 7%fdv YES"
+     "msg": "SIZ $1237k 7%fdv YES"
     },
     {
      "agent": "MOMENTUM/TREND",
@@ -642,7 +900,7 @@
     {
      "agent": "STOP GUARD",
      "vote": true,
-     "msg": "STP dLiq-0% L/F7 YES"
+     "msg": "STP dLiq+0% L/F7 YES"
     },
     {
      "agent": "RUG SHIELD",
@@ -655,11 +913,11 @@
   },
   {
    "spark": [
-    0.021376543861501108,
-    0.02081620065789474,
-    0.02024190323870452,
-    0.02013322728176576,
-    0.02025
+    0.021161912751677853,
+    0.020817000206313184,
+    0.020242752532851842,
+    0.020250878073256397,
+    0.02018
    ],
    "hist": [
     [
@@ -809,14 +1067,30 @@
     [
      1796660102,
      0.02025
+    ],
+    [
+     1796660162,
+     0.02025
+    ],
+    [
+     1796660162,
+     0.02025
+    ],
+    [
+     1796660162,
+     0.02025
+    ],
+    [
+     1796660240,
+     0.02018
     ]
    ],
    "gates": "LP 100% | dev 0.0% | top10 27% | mint off | frz off",
    "symbol": "TROLL",
    "mint": "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2",
-   "price": 0.02025,
-   "liq": 1652850.67,
-   "fdv": 20225387.0,
+   "price": 0.02018,
+   "liq": 1647008.1,
+   "fdv": 20155138.0,
    "pair": "4w2cysotX6czaUGmmWg13hDpY4QEMG2CzeKYEQyK9Ama",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama",
    "vote_n": 4,
@@ -834,7 +1108,7 @@
     {
      "agent": "WHALE TRACKER",
      "vote": false,
-     "msg": "WHL b/s0.93 $95 NO"
+     "msg": "WHL b/s1.14 $86 NO"
     },
     {
      "agent": "HOLDER CHECK",
@@ -844,17 +1118,17 @@
     {
      "agent": "ENTRY TIMER",
      "vote": false,
-     "msg": "ENT h1+0% m5+1% NO"
+     "msg": "ENT h1-0% m5-0% NO"
     },
     {
      "agent": "SIZER",
      "vote": true,
-     "msg": "SIZ $1653k 8%fdv YES"
+     "msg": "SIZ $1647k 8%fdv YES"
     },
     {
      "agent": "MOMENTUM/TREND",
      "vote": false,
-     "msg": "MOM 1h+0 6h-3 NO"
+     "msg": "MOM 1h-0 6h-3 NO"
     },
     {
      "agent": "TAKE PROFIT",
@@ -877,205 +1151,11 @@
   },
   {
    "spark": [
-    7.000344589937973e-05,
-    0.004279544975774173,
-    0.004971855115026921,
-    0.004296742808798646,
-    0.004063
-   ],
-   "hist": [
-    [
-     1796623353,
-     0.00517
-    ],
-    [
-     1796623382,
-     0.005175
-    ],
-    [
-     1796623442,
-     0.005086
-    ],
-    [
-     1796623521,
-     0.005163
-    ],
-    [
-     1796626030,
-     0.004155
-    ],
-    [
-     1796626082,
-     0.004084
-    ],
-    [
-     1796628422,
-     0.003761
-    ],
-    [
-     1796628440,
-     0.003761
-    ],
-    [
-     1796628482,
-     0.003787
-    ],
-    [
-     1796628542,
-     0.003804
-    ],
-    [
-     1796628746,
-     0.003871
-    ],
-    [
-     1796640054,
-     0.004473
-    ],
-    [
-     1796640122,
-     0.004536
-    ],
-    [
-     1796640287,
-     0.004696
-    ],
-    [
-     1796642178,
-     0.004588
-    ],
-    [
-     1796642222,
-     0.004602
-    ],
-    [
-     1796642282,
-     0.004641
-    ],
-    [
-     1796642564,
-     0.004358
-    ],
-    [
-     1796659623,
-     0.004248
-    ],
-    [
-     1796659682,
-     0.004269
-    ],
-    [
-     1796659682,
-     0.004269
-    ],
-    [
-     1796659742,
-     0.004252
-    ],
-    [
-     1796659742,
-     0.004252
-    ],
-    [
-     1796659802,
-     0.004319
-    ],
-    [
-     1796659803,
-     0.004319
-    ],
-    [
-     1796659862,
-     0.004306
-    ],
-    [
-     1796659922,
-     0.004096
-    ],
-    [
-     1796659982,
-     0.004187
-    ],
-    [
-     1796660042,
-     0.004245
-    ],
-    [
-     1796660102,
-     0.004063
-    ]
-   ],
-   "gates": "LP 100% | dev 0.0% | top10 21% | mint off | frz off",
-   "symbol": "LAURA",
-   "mint": "HaPNBJRytrx27CxZAppiFPbP5JAHzSXHAXfiHKhhpump",
-   "price": 0.004063,
-   "liq": 141123.26,
-   "fdv": 4062791.0,
-   "pair": "bFFhKc4dHsiBBzgC4NkGWoWvmTQBJkq2NXTFS73PAHN",
-   "url": "https://dexscreener.com/solana/bffhkc4dhsibbzgc4nkgwowvmtqbjkq2nxtfs73pahn",
-   "vote_n": 4,
-   "votes": [
-    {
-     "agent": "NEW PAIRS",
-     "vote": true,
-     "msg": "NEW 15h old YES"
-    },
-    {
-     "agent": "VOLUME SPIKE",
-     "vote": false,
-     "msg": "VOL x0.4 $3085k NO"
-    },
-    {
-     "agent": "WHALE TRACKER",
-     "vote": false,
-     "msg": "WHL b/s1.90 $9 NO"
-    },
-    {
-     "agent": "HOLDER CHECK",
-     "vote": true,
-     "msg": "HLD 5.1k t1 2% YES"
-    },
-    {
-     "agent": "ENTRY TIMER",
-     "vote": false,
-     "msg": "ENT h1-18% m5-5% NO"
-    },
-    {
-     "agent": "SIZER",
-     "vote": false,
-     "msg": "SIZ $141k 3%fdv NO"
-    },
-    {
-     "agent": "MOMENTUM/TREND",
-     "vote": false,
-     "msg": "MOM 1h-18 6h-5 NO"
-    },
-    {
-     "agent": "TAKE PROFIT",
-     "vote": false,
-     "msg": "TP 1h18% 6h5% NO"
-    },
-    {
-     "agent": "STOP GUARD",
-     "vote": true,
-     "msg": "STP dLiq-2% L/F3 YES"
-    },
-    {
-     "agent": "RUG SHIELD",
-     "vote": true,
-     "msg": "RUG all gates ok YES"
-    }
-   ],
-   "decision": "NO BUY",
-   "why": "need 7"
-  },
-  {
-   "spark": [
-    0.0003202586206896552,
-    0.00022252171308775081,
-    0.0002277510983958312,
-    0.00022597323600973237,
-    0.0002229
+    0.0003347336834208552,
+    0.0002261989252762851,
+    0.00022216689902409878,
+    0.0002231892757102841,
+    0.0002231
    ],
    "hist": [
     [
@@ -1165,14 +1245,30 @@
     [
      1796660102,
      0.0002229
+    ],
+    [
+     1796660162,
+     0.0002184
+    ],
+    [
+     1796660162,
+     0.0002184
+    ],
+    [
+     1796660162,
+     0.0002184
+    ],
+    [
+     1796660240,
+     0.0002231
     ]
    ],
    "gates": "LP 100% | dev 0.0% | top10 19% | mint off | frz off",
    "symbol": "FIONA",
    "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
-   "price": 0.0002229,
-   "liq": 52635.32,
-   "fdv": 219341.0,
+   "price": 0.0002231,
+   "liq": 52660.61,
+   "fdv": 219546.0,
    "pair": "DjbLtX1HRGZZrJgJ7CwTX6SN3D7tBLiytkGwomBUwTVB",
    "url": "https://dexscreener.com/solana/djbltx1hrgzzrjgj7cwtx6sn3d7tbliytkgwombuwtvb",
    "vote_n": 4,
@@ -1185,12 +1281,12 @@
     {
      "agent": "VOLUME SPIKE",
      "vote": false,
-     "msg": "VOL x0.5 $141k NO"
+     "msg": "VOL x0.4 $138k NO"
     },
     {
      "agent": "WHALE TRACKER",
      "vote": false,
-     "msg": "WHL b/s2.20 $43 NO"
+     "msg": "WHL b/s2.25 $39 NO"
     },
     {
      "agent": "HOLDER CHECK",
@@ -1200,7 +1296,7 @@
     {
      "agent": "ENTRY TIMER",
      "vote": false,
-     "msg": "ENT h1-2% m5-1% NO"
+     "msg": "ENT h1+0% m5-0% NO"
     },
     {
      "agent": "SIZER",
@@ -1210,17 +1306,17 @@
     {
      "agent": "MOMENTUM/TREND",
      "vote": false,
-     "msg": "MOM 1h-2 6h+0 NO"
+     "msg": "MOM 1h+0 6h-1 NO"
     },
     {
      "agent": "TAKE PROFIT",
      "vote": false,
-     "msg": "TP 1h2% 6h0% NO"
+     "msg": "TP 1h0% 6h1% NO"
     },
     {
      "agent": "STOP GUARD",
      "vote": true,
-     "msg": "STP dLiq-0% L/F24 YES"
+     "msg": "STP dLiq+1% L/F24 YES"
     },
     {
      "agent": "RUG SHIELD",
@@ -1233,11 +1329,11 @@
   },
   {
    "spark": [
-    0.004517175786057962,
-    0.0041072336962051075,
-    0.0040361927614477105,
-    0.0041105793707361775,
-    0.004037
+    0.0044952422618396584,
+    0.004291083733556066,
+    0.0041091781643671265,
+    0.004111233370011003,
+    0.00411
    ],
    "hist": [
     [
@@ -1355,14 +1451,30 @@
     [
      1796660102,
      0.004037
+    ],
+    [
+     1796660162,
+     0.00411
+    ],
+    [
+     1796660162,
+     0.00411
+    ],
+    [
+     1796660162,
+     0.00411
+    ],
+    [
+     1796660240,
+     0.00411
     ]
    ],
    "gates": "LP 100% | dev 0.0% | top10 25% | mint off | frz off",
    "symbol": "CBUCKS",
    "mint": "DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump",
-   "price": 0.004037,
-   "liq": 230081.83,
-   "fdv": 3804950.0,
+   "price": 0.00411,
+   "liq": 232163.71,
+   "fdv": 3873370.0,
    "pair": "B4Cp45PGifVM5FAXfh6AeV8QZ3eUNQnqGBw7KuC7MHnB",
    "url": "https://dexscreener.com/solana/b4cp45pgifvm5faxfh6aev8qz3eunqnqgbw7kuc7mhnb",
    "vote_n": 3,
@@ -1375,7 +1487,7 @@
     {
      "agent": "VOLUME SPIKE",
      "vote": false,
-     "msg": "VOL x0.1 $103k NO"
+     "msg": "VOL x0.1 $102k NO"
     },
     {
      "agent": "WHALE TRACKER",
@@ -1390,27 +1502,27 @@
     {
      "agent": "ENTRY TIMER",
      "vote": false,
-     "msg": "ENT h1+0% m5-2% NO"
+     "msg": "ENT h1+0% m5-0% NO"
     },
     {
      "agent": "SIZER",
      "vote": true,
-     "msg": "SIZ $230k 6%fdv YES"
+     "msg": "SIZ $232k 6%fdv YES"
     },
     {
      "agent": "MOMENTUM/TREND",
      "vote": false,
-     "msg": "MOM 1h+0 6h-2 NO"
+     "msg": "MOM 1h+0 6h-4 NO"
     },
     {
      "agent": "TAKE PROFIT",
      "vote": false,
-     "msg": "TP 1h0% 6h2% NO"
+     "msg": "TP 1h0% 6h4% NO"
     },
     {
      "agent": "STOP GUARD",
      "vote": true,
-     "msg": "STP dLiq-1% L/F6 YES"
+     "msg": "STP dLiq-0% L/F6 YES"
     },
     {
      "agent": "RUG SHIELD",
@@ -1438,7 +1550,7 @@
   {
    "symbol": "PumpFrog",
    "entry": 0.001616,
-   "last": 0.002124,
+   "last": 0.002131,
    "sl": 0.001616,
    "tp": 0.0022624,
    "tp_pct": 40.0,
@@ -1558,16 +1670,24 @@
     [
      1796660102,
      0.002124
+    ],
+    [
+     1796660162,
+     0.002132
+    ],
+    [
+     1796660240,
+     0.002131
     ]
    ],
-   "pnl_pct": 28.83,
+   "pnl_pct": 29.26,
    "mint": "ATSgEAfycVBsUFTZ4ncryqnpphh6WckJnywc8fEKpump",
-   "mins": 612
+   "mins": 614
   },
   {
    "symbol": "CLAUDIA",
    "entry": 0.01131,
-   "last": 0.01096,
+   "last": 0.01104,
    "sl": 0.009952800000000001,
    "tp": 0.013560690000000002,
    "tp_pct": 19.9,
@@ -1719,11 +1839,19 @@
     [
      1796660102,
      0.01096
+    ],
+    [
+     1796660162,
+     0.01105
+    ],
+    [
+     1796660240,
+     0.01104
     ]
    ],
-   "pnl_pct": -5.01,
+   "pnl_pct": -4.32,
    "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
-   "mins": 612
+   "mins": 614
   },
   {
    "symbol": "NIO",
@@ -1868,11 +1996,19 @@
     [
      1796660102,
      0.0008957
+    ],
+    [
+     1796660162,
+     0.0008957
+    ],
+    [
+     1796660240,
+     0.0008957
     ]
    ],
    "pnl_pct": -6.43,
    "mint": "7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump",
-   "mins": 611
+   "mins": 613
   }
  ],
  "closed_count": 4,
@@ -1951,20 +2087,6 @@
  ],
  "vetoCount": 14,
  "ticks": [
-  {
-   "t": "2026-12-06T23:56:21+02:00",
-   "type": "TICK",
-   "sym": "CATE",
-   "pnl": -3.88,
-   "text": "tick $CATE -3.9%  0.0182"
-  },
-  {
-   "t": "2026-12-06T23:59:23+02:00",
-   "type": "TICK",
-   "sym": "CLAUDIA",
-   "pnl": -5.71,
-   "text": "tick $CLAUDIA -5.7%  0.01011"
-  },
   {
    "t": "2026-12-07T00:00:04+02:00",
    "type": "TICK",
@@ -2510,201 +2632,23 @@
    "sym": "CLAUDIA",
    "pnl": -5.01,
    "text": "tick $CLAUDIA -5.0%  0.01096"
+  },
+  {
+   "t": "2026-12-07T18:16:02+02:00",
+   "type": "TICK",
+   "sym": "PumpFrog",
+   "pnl": 29.32,
+   "text": "tick $PumpFrog +29.3%  0.002132"
+  },
+  {
+   "t": "2026-12-07T18:16:02+02:00",
+   "type": "TICK",
+   "sym": "CLAUDIA",
+   "pnl": -4.23,
+   "text": "tick $CLAUDIA -4.2%  0.01105"
   }
  ],
  "tape": [
-  {
-   "t": "2026-12-07T18:08:02+02:00",
-   "type": "VOTE",
-   "sym": "CBUCKS",
-   "vote_n": 3,
-   "dec": "NO BUY",
-   "text": "$CBUCKS VOTE 3/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:09:02+02:00",
-   "type": "VOTE",
-   "sym": "TROLL",
-   "vote_n": 5,
-   "dec": "NO BUY",
-   "text": "$TROLL VOTE 5/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:09:02+02:00",
-   "type": "VOTE",
-   "sym": "FIONA",
-   "vote_n": 5,
-   "dec": "NO BUY",
-   "text": "$FIONA VOTE 5/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:09:02+02:00",
-   "type": "VOTE",
-   "sym": "neet",
-   "vote_n": 4,
-   "dec": "NO BUY",
-   "text": "$neet VOTE 4/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:09:02+02:00",
-   "type": "VOTE",
-   "sym": "CATE",
-   "vote_n": 4,
-   "dec": "NO BUY",
-   "text": "$CATE VOTE 4/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:09:02+02:00",
-   "type": "VOTE",
-   "sym": "LAURA",
-   "vote_n": 4,
-   "dec": "NO BUY",
-   "text": "$LAURA VOTE 4/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:09:02+02:00",
-   "type": "VOTE",
-   "sym": "PUMP",
-   "vote_n": 3,
-   "dec": "NO BUY",
-   "text": "$PUMP VOTE 3/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:09:02+02:00",
-   "type": "VOTE",
-   "sym": "CBUCKS",
-   "vote_n": 3,
-   "dec": "NO BUY",
-   "text": "$CBUCKS VOTE 3/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:09:03+02:00",
-   "type": "VOTE",
-   "sym": "TROLL",
-   "vote_n": 5,
-   "dec": "NO BUY",
-   "text": "$TROLL VOTE 5/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:09:03+02:00",
-   "type": "VOTE",
-   "sym": "FIONA",
-   "vote_n": 5,
-   "dec": "NO BUY",
-   "text": "$FIONA VOTE 5/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:09:03+02:00",
-   "type": "VOTE",
-   "sym": "neet",
-   "vote_n": 4,
-   "dec": "NO BUY",
-   "text": "$neet VOTE 4/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:09:03+02:00",
-   "type": "VOTE",
-   "sym": "CATE",
-   "vote_n": 4,
-   "dec": "NO BUY",
-   "text": "$CATE VOTE 4/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:09:03+02:00",
-   "type": "VOTE",
-   "sym": "LAURA",
-   "vote_n": 4,
-   "dec": "NO BUY",
-   "text": "$LAURA VOTE 4/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:09:03+02:00",
-   "type": "VOTE",
-   "sym": "PUMP",
-   "vote_n": 3,
-   "dec": "NO BUY",
-   "text": "$PUMP VOTE 3/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:09:03+02:00",
-   "type": "VOTE",
-   "sym": "CBUCKS",
-   "vote_n": 3,
-   "dec": "NO BUY",
-   "text": "$CBUCKS VOTE 3/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:10:02+02:00",
-   "type": "VOTE",
-   "sym": "TROLL",
-   "vote_n": 5,
-   "dec": "NO BUY",
-   "text": "$TROLL VOTE 5/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:10:02+02:00",
-   "type": "VOTE",
-   "sym": "FIONA",
-   "vote_n": 5,
-   "dec": "NO BUY",
-   "text": "$FIONA VOTE 5/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:10:02+02:00",
-   "type": "VOTE",
-   "sym": "neet",
-   "vote_n": 4,
-   "dec": "NO BUY",
-   "text": "$neet VOTE 4/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:10:02+02:00",
-   "type": "VOTE",
-   "sym": "CATE",
-   "vote_n": 4,
-   "dec": "NO BUY",
-   "text": "$CATE VOTE 4/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:10:02+02:00",
-   "type": "VOTE",
-   "sym": "LAURA",
-   "vote_n": 4,
-   "dec": "NO BUY",
-   "text": "$LAURA VOTE 4/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:10:02+02:00",
-   "type": "VOTE",
-   "sym": "PUMP",
-   "vote_n": 3,
-   "dec": "NO BUY",
-   "text": "$PUMP VOTE 3/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:10:02+02:00",
-   "type": "VOTE",
-   "sym": "CBUCKS",
-   "vote_n": 3,
-   "dec": "NO BUY",
-   "text": "$CBUCKS VOTE 3/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:10:03+02:00",
-   "type": "VOTE",
-   "sym": "TROLL",
-   "vote_n": 5,
-   "dec": "NO BUY",
-   "text": "$TROLL VOTE 5/10 NO BUY need 7"
-  },
-  {
-   "t": "2026-12-07T18:10:03+02:00",
-   "type": "VOTE",
-   "sym": "FIONA",
-   "vote_n": 5,
-   "dec": "NO BUY",
-   "text": "$FIONA VOTE 5/10 NO BUY need 7"
-  },
   {
    "t": "2026-12-07T18:10:03+02:00",
    "type": "VOTE",
@@ -2991,45 +2935,201 @@
    "vote_n": 3,
    "dec": "NO BUY",
    "text": "$CBUCKS VOTE 3/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:16:02+02:00",
+   "type": "VOTE",
+   "sym": "neet",
+   "vote_n": 6,
+   "dec": "NO BUY",
+   "text": "$neet VOTE 6/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:16:02+02:00",
+   "type": "VOTE",
+   "sym": "LAURA",
+   "vote_n": 5,
+   "dec": "NO BUY",
+   "text": "$LAURA VOTE 5/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:16:02+02:00",
+   "type": "VOTE",
+   "sym": "CATE",
+   "vote_n": 4,
+   "dec": "NO BUY",
+   "text": "$CATE VOTE 4/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:16:02+02:00",
+   "type": "VOTE",
+   "sym": "TROLL",
+   "vote_n": 4,
+   "dec": "NO BUY",
+   "text": "$TROLL VOTE 4/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:16:02+02:00",
+   "type": "VOTE",
+   "sym": "FIONA",
+   "vote_n": 4,
+   "dec": "NO BUY",
+   "text": "$FIONA VOTE 4/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:16:02+02:00",
+   "type": "VOTE",
+   "sym": "CBUCKS",
+   "vote_n": 3,
+   "dec": "NO BUY",
+   "text": "$CBUCKS VOTE 3/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:16:02+02:00",
+   "type": "VOTE",
+   "sym": "neet",
+   "vote_n": 6,
+   "dec": "NO BUY",
+   "text": "$neet VOTE 6/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:16:02+02:00",
+   "type": "VOTE",
+   "sym": "LAURA",
+   "vote_n": 5,
+   "dec": "NO BUY",
+   "text": "$LAURA VOTE 5/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:16:02+02:00",
+   "type": "VOTE",
+   "sym": "CATE",
+   "vote_n": 4,
+   "dec": "NO BUY",
+   "text": "$CATE VOTE 4/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:16:02+02:00",
+   "type": "VOTE",
+   "sym": "TROLL",
+   "vote_n": 4,
+   "dec": "NO BUY",
+   "text": "$TROLL VOTE 4/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:16:02+02:00",
+   "type": "VOTE",
+   "sym": "FIONA",
+   "vote_n": 4,
+   "dec": "NO BUY",
+   "text": "$FIONA VOTE 4/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:16:02+02:00",
+   "type": "VOTE",
+   "sym": "CBUCKS",
+   "vote_n": 3,
+   "dec": "NO BUY",
+   "text": "$CBUCKS VOTE 3/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:16:03+02:00",
+   "type": "VOTE",
+   "sym": "neet",
+   "vote_n": 6,
+   "dec": "NO BUY",
+   "text": "$neet VOTE 6/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:16:03+02:00",
+   "type": "VOTE",
+   "sym": "LAURA",
+   "vote_n": 5,
+   "dec": "NO BUY",
+   "text": "$LAURA VOTE 5/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:16:03+02:00",
+   "type": "VOTE",
+   "sym": "CATE",
+   "vote_n": 4,
+   "dec": "NO BUY",
+   "text": "$CATE VOTE 4/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:16:03+02:00",
+   "type": "VOTE",
+   "sym": "TROLL",
+   "vote_n": 4,
+   "dec": "NO BUY",
+   "text": "$TROLL VOTE 4/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:16:03+02:00",
+   "type": "VOTE",
+   "sym": "FIONA",
+   "vote_n": 4,
+   "dec": "NO BUY",
+   "text": "$FIONA VOTE 4/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:16:03+02:00",
+   "type": "VOTE",
+   "sym": "CBUCKS",
+   "vote_n": 3,
+   "dec": "NO BUY",
+   "text": "$CBUCKS VOTE 3/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:17:21+02:00",
+   "type": "VOTE",
+   "sym": "neet",
+   "vote_n": 6,
+   "dec": "NO BUY",
+   "text": "$neet VOTE 6/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:17:21+02:00",
+   "type": "VOTE",
+   "sym": "LAURA",
+   "vote_n": 5,
+   "dec": "NO BUY",
+   "text": "$LAURA VOTE 5/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:17:21+02:00",
+   "type": "VOTE",
+   "sym": "CATE",
+   "vote_n": 4,
+   "dec": "NO BUY",
+   "text": "$CATE VOTE 4/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:17:21+02:00",
+   "type": "VOTE",
+   "sym": "TROLL",
+   "vote_n": 4,
+   "dec": "NO BUY",
+   "text": "$TROLL VOTE 4/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:17:21+02:00",
+   "type": "VOTE",
+   "sym": "FIONA",
+   "vote_n": 4,
+   "dec": "NO BUY",
+   "text": "$FIONA VOTE 4/10 NO BUY need 7"
+  },
+  {
+   "t": "2026-12-07T18:17:21+02:00",
+   "type": "VOTE",
+   "sym": "CBUCKS",
+   "vote_n": 3,
+   "dec": "NO BUY",
+   "text": "$CBUCKS VOTE 3/10 NO BUY need 7"
   }
  ],
  "feed": [
-  {
-   "t": "09:27",
-   "k": "tick",
-   "x": "tick $Suzy -12.8%  0.0005074",
-   "ts": "2026-12-07T09:27:13+02:00"
-  },
-  {
-   "t": "09:27",
-   "k": "tick",
-   "x": "tick $NIO +1.7%  0.0009739",
-   "ts": "2026-12-07T09:27:13+02:00"
-  },
-  {
-   "t": "09:28",
-   "k": "tick",
-   "x": "tick $PumpFrog -11.9%  0.001452",
-   "ts": "2026-12-07T09:28:02+02:00"
-  },
-  {
-   "t": "09:28",
-   "k": "tick",
-   "x": "tick $CLAUDIA -8.1%  0.01061",
-   "ts": "2026-12-07T09:28:02+02:00"
-  },
-  {
-   "t": "09:28",
-   "k": "tick",
-   "x": "tick $NIO +0.6%  0.0009629",
-   "ts": "2026-12-07T09:28:02+02:00"
-  },
-  {
-   "t": "09:28",
-   "k": "tick",
-   "x": "tick $MANIFEST -2.0%  0.00241",
-   "ts": "2026-12-07T09:28:02+02:00"
-  },
   {
    "t": "09:29",
    "k": "tick",
@@ -3353,6 +3453,42 @@
    "k": "tick",
    "x": "tick $CLAUDIA -5.0%  0.01096",
    "ts": "2026-12-07T18:15:06+02:00"
+  },
+  {
+   "t": "18:16",
+   "k": "check",
+   "x": "$neet VOTE 6/10 NO BUY need 7",
+   "ts": "2026-12-07T18:16:02+02:00"
+  },
+  {
+   "t": "18:16",
+   "k": "check",
+   "x": "$neet VOTE 6/10 NO BUY need 7",
+   "ts": "2026-12-07T18:16:02+02:00"
+  },
+  {
+   "t": "18:16",
+   "k": "tick",
+   "x": "tick $PumpFrog +29.3%  0.002132",
+   "ts": "2026-12-07T18:16:02+02:00"
+  },
+  {
+   "t": "18:16",
+   "k": "tick",
+   "x": "tick $CLAUDIA -4.2%  0.01105",
+   "ts": "2026-12-07T18:16:02+02:00"
+  },
+  {
+   "t": "18:16",
+   "k": "check",
+   "x": "$neet VOTE 6/10 NO BUY need 7",
+   "ts": "2026-12-07T18:16:03+02:00"
+  },
+  {
+   "t": "18:17",
+   "k": "check",
+   "x": "$neet VOTE 6/10 NO BUY need 7",
+   "ts": "2026-12-07T18:17:21+02:00"
   }
  ],
  "equity_points": [
@@ -3535,10 +3671,24 @@
   {
    "t": "2026-12-07T18:15:06+02:00",
    "equity": 290.1716
+  },
+  {
+   "t": "2026-12-07T18:16:02+02:00",
+   "equity": 290.6504
+  },
+  {
+   "t": "2026-12-07T18:16:02+02:00",
+   "equity": 290.6504
+  },
+  {
+   "t": "2026-12-07T18:16:03+02:00",
+   "equity": 290.6504
+  },
+  {
+   "t": "2026-12-07T18:17:21+02:00",
+   "equity": 290.5947
   }
  ],
- "notes": [
-  "15m close cycle \u2014 TP/SL evaluated on this print"
- ],
- "close_15m": true
+ "notes": [],
+ "close_15m": false
 }
