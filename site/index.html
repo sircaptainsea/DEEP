@@ -200,7 +200,7 @@ body::before{
     <div class="panel bal-panel" id="balFixed" aria-label="Bakiye">
       <div class="lab">BAKİYE</div>
       <div class="eq" id="balEq">—</div>
-      <div class="start" id="balStart">Başlangıç: $250.00</div>
+      <div class="start" id="balStart">Başlangıç: $500.00</div>
       <div class="pnl" id="balPnl">PNL: —</div>
     </div>
     <div class="panel">
@@ -407,7 +407,7 @@ function renderPos(pos){
 
 function renderCurve(D){
   const pts = D.equity_points || D.curve || [];
-  const start = D.start_balance || D.start || 250;
+  const start = D.start_balance || D.start || 500;
   const pnl = D.pnl_pct!=null?D.pnl_pct:((D.equity/start-1)*100);
   const col = pnl>=0?C.green:C.red;
   const cp = document.getElementById("curvePnl");
@@ -461,7 +461,7 @@ function renderFeed(D){
   const term = document.getElementById("term");
   const stick = (term.scrollHeight - term.scrollTop - term.clientHeight) < 48;
   const feed = D.feed || [];
-  const start0 = (DATA && (DATA.start_balance||DATA.start)) || 250;
+  const start0 = (DATA && (DATA.start_balance||DATA.start)) || 500;
   const lines = [`<div class="muted">Başlangıç ${money(start0)} · PAPER (gerçek para yok)</div>`];
   for(const f of feed){
     const raw = String(f.x||"").replace(/ ?Rug Shield NO -> skip 24h/,"").replace(/, skip 24h/,"");

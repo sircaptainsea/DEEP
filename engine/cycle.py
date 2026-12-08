@@ -16,11 +16,11 @@ DESK = os.path.join(BASE, "desk.json")
 LOCK = os.path.join(BASE, ".cycle.lock")
 TZ = timezone(timedelta(hours=2))  # Africa/Maputo (UTC+2, no DST)
 
-START_BAL = 250.0
+START_BAL = 500.0
 MAX_OPEN = 5
 BUY_PCT = 0.15
 FEE = 0.01                     # ~1% slippage+fees per side
-PERIOD_START = datetime(2026, 12, 7, 0, 19, tzinfo=TZ)
+PERIOD_START = datetime(2026, 12, 9, 1, 34, tzinfo=TZ)
 PERIOD_END = None  # paper runs indefinitely; use --report for a snapshot
 SL_PCT = 12.0                  # stop loss = -12% from entry
 TP_MIN, TP_MAX = 15.0, 60.0    # per-coin TP range
