@@ -500,7 +500,7 @@ function fmtCd(ms){
 }
 
 function renderStats(D){
-  const start = D.start_balance||D.start||250;
+  const start = D.start_balance||D.start||500;
   const eq = D.equity, pnl = D.pnl_pct!=null?D.pnl_pct:((eq/start-1)*100);
   const pnlUsd = eq-start;
   const col = pnl>=0?C.green:C.red;
@@ -540,7 +540,7 @@ function renderTape(D){
 
 function paint(){
   const D = DATA; if(!D) return;
-  const start = D.start_balance||D.start||250;
+  const start = D.start_balance||D.start||500;
   const eq = D.equity;
   const pnl = D.pnl_pct!=null?D.pnl_pct:((eq/start-1)*100);
   const pnlUsd = eq-start;
