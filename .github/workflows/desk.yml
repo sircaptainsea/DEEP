@@ -1,0 +1,72 @@
+name: desk
+# DEEPPINK PAPER desk engine. Free, LLM-free, PAPER only (no wallet, no keys, no LIVE).
+# State lives on branch `state` (single amended commit, so history never grows).
+# Kill switch: create a file named OFF at the repo root on main -> no trading.
+# STOP ALL / resume: Actions > desk > Run workflow > action = stop_all | resume.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "run | stop_all (sell all paper, block buys) | resume"
+        type: choice
+        options: [run, stop_all, resume]
+        default: run
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: desk
+  cancel-in-progress: false
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: state
+          path: state
+      - name: Run (OFF file skips trading; stop_all/resume always work)
+        env:
+          ACTION: ${{ github.event.inputs.action || 'run' }}
+          DESK_DIR: ${{ github.workspace }}/state
+        run: |
+          case "$ACTION" in
+            stop_all) python3 engine/cycle.py --stop-all ;;
+            resume)   python3 engine/cycle.py --resume ;;
+          esac
+          if [ -f OFF ]; then echo "OFF present on main: trading skipped"
+          elif [ "$ACTION" = run ]; then bash engine/run_cycles.sh
+          fi
+      - name: Commit state (amend single commit; retry)
+        if: always()
+        working-directory: state
+        run: |
+          [ -f log.txt ] && tail -n 4000 log.txt > log.tmp && mv log.tmp log.txt
+          [ -f tape.jsonl ] && tail -n 3000 tape.jsonl > tape.tmp && mv tape.tmp tape.jsonl
+          git config user.name "deeppink-desk[bot]"
+          git config user.email "deeppink-desk[bot]@users.noreply.github.com"
+          git add ledger.json tape.jsonl log.txt desk.json live.json discover_cache.json
+          git commit --amend -q -m "state $(date -u +%FT%TZ)"
+          for i in 1 2 3 4; do
+            git push -q --force origin HEAD:state && exit 0
+            sleep $((i*3)); git fetch -q origin state || true
+          done
+          exit 1
+      - name: Build site
+        run: |
+          mkdir -p _site
+          cp -r site/index.html site/fonts _site/
+          cp state/desk.json state/live.json _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
