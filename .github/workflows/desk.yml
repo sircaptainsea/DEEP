@@ -14,6 +14,7 @@ on:
         options: [run, stop_all, resume]
         default: run
 permissions:
+  actions: write
   contents: write
   pages: write
   id-token: write
@@ -28,6 +29,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      - name: Start time
+        run: echo "T0=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
@@ -70,3 +73,13 @@ jobs:
           path: _site
       - id: deploy
         uses: actions/deploy-pages@v4
+      - name: Chain next run (backstop for unreliable cron; stops while OFF exists)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f OFF ] && { echo "OFF present: chain stopped (cron resumes it after OFF is removed)"; exit 0; }
+          el=$(( $(date +%s) - T0 )); [ "$el" -lt 120 ] && sleep 60
+          curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/desk.yml/dispatches" \
+            -d '{"ref":"main","inputs":{"action":"run"}}' && echo "next run dispatched"
