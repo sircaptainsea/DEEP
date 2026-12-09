@@ -105,6 +105,114 @@ def safe(url, default=None, tries=2, timeout=12):
         log(f"API fail {url[:90]} -> {e}")
         return default
 
+
+# ---------------------------------------------------------------- Jupiter quote shadow (read-only; never changes paper decisions/fills)
+USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+JUP_QUOTE = "https://lite-api.jup.ag/swap/v1/quote"
+JUP_TOKENS = "https://lite-api.jup.ag/tokens/v2/search?query="
+QUOTES = os.path.join(BASE, "quotes.jsonl")
+_DEC_CACHE = {}
+
+def _jget(url, timeout=5):
+    req = urllib.request.Request(url, headers={"User-Agent": "deeppink-paper-shadow", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8", "replace"))
+
+def _decimals(mint):
+    if mint == USDC_MINT: return 6
+    if mint in _DEC_CACHE: return _DEC_CACHE[mint]
+    d = _jget(JUP_TOKENS + mint, timeout=5)
+    for x in d if isinstance(d, list) else []:
+        if x.get("id") == mint and x.get("decimals") is not None:
+            _DEC_CACHE[mint] = int(x["decimals"]); return _DEC_CACHE[mint]
+    raise ValueError("decimals unknown")
+
+def _read_quotes():
+    out = []
+    try:
+        with open(QUOTES) as f:
+            for l in f:
+                l = l.strip()
+                if l:
+                    try: out.append(json.loads(l))
+                    except Exception: pass
+    except FileNotFoundError:
+        pass
+    return out
+
+def shadow_quote(side, symbol, mint, paper_price, usd_size=None, tokens=None, kind="fill", paper_fill=None):
+    """Fetch a Jupiter quote mirroring a paper fill and append to quotes.jsonl.
+    BUY: USDC -> token for the paper buy size. SELL: token -> USDC for the position's tokens.
+    Never raises; never touches the ledger or any trading decision."""
+    rec = {"t": iso(), "t_ist": datetime.now(timezone(timedelta(hours=3))).isoformat(timespec="seconds"), "kind": kind,
+           "side": side, "symbol": symbol, "mint": mint, "paper_price": paper_price, "paper_fill": paper_fill,
+           "usd_size": round(usd_size, 4) if usd_size is not None else None,
+           "tokens": tokens, "route_ok": False, "quote_price": None, "slip_vs_paper_pct": None,
+           "slip_vs_paper_fill_pct": None, "price_impact_pct": None, "dexes": [],
+           "network_fee": "not measured", "endpoint": JUP_QUOTE, "error": None}
+    try:
+        dec = _decimals(mint)
+        if side == "BUY":
+            amount = int(round(usd_size * 1e6))
+            q = _jget(f"{JUP_QUOTE}?inputMint={USDC_MINT}&outputMint={mint}&amount={amount}&slippageBps=50")
+        else:
+            amount = int(round(tokens * (10 ** dec)))
+            q = _jget(f"{JUP_QUOTE}?inputMint={mint}&outputMint={USDC_MINT}&amount={amount}&slippageBps=50")
+        if not isinstance(q, dict) or not q.get("outAmount") or not q.get("routePlan"):
+            rec["error"] = (q or {}).get("error") if isinstance(q, dict) else "no route"
+            rec["error"] = str(rec["error"] or "no route")[:160]
+        else:
+            in_ui = int(q["inAmount"]) / (10 ** (6 if side == "BUY" else dec))
+            out_ui = int(q["outAmount"]) / (10 ** (dec if side == "BUY" else 6))
+            qp = (in_ui / out_ui) if side == "BUY" else (out_ui / in_ui)
+            rec["route_ok"] = True
+            rec["quote_price"] = qp
+            rec["in_ui"], rec["out_ui"] = in_ui, out_ui
+            # positive = live quote worse than paper (pay more on buy / receive less on sell)
+            if paper_price:
+                rec["slip_vs_paper_pct"] = round(((qp / paper_price - 1) if side == "BUY" else (1 - qp / paper_price)) * 100, 3)
+            if paper_fill:
+                rec["slip_vs_paper_fill_pct"] = round(((qp / paper_fill - 1) if side == "BUY" else (1 - qp / paper_fill)) * 100, 3)
+            try: rec["price_impact_pct"] = round(float(q.get("priceImpactPct") or 0) * 100, 4)
+            except Exception: pass
+            rec["dexes"] = [r.get("swapInfo", {}).get("label") for r in q.get("routePlan") or []]
+    except Exception as e:
+        rec["error"] = f"{type(e).__name__}: {e}"[:160]
+    try:
+        with open(QUOTES, "a") as f:
+            f.write(json.dumps(rec) + "\n")
+    except Exception as e:
+        log(f"quotes.jsonl write failed: {e}")
+    log(f"QUOTE-SHADOW {kind} {side} {symbol} route_ok={rec['route_ok']} paper={paper_price:.8g} quote={rec['quote_price'] if rec['quote_price'] is None else format(rec['quote_price'], '.8g')} slip={rec['slip_vs_paper_pct']} impact={rec['price_impact_pct']} dexes={','.join(d for d in rec['dexes'] if d)} err={rec['error']}")
+    return rec
+
+def live_cost_summary():
+    qs = _read_quotes()
+    fills = [q for q in qs if q.get("kind") == "fill"]
+    ok = [q for q in fills if q.get("route_ok") and q.get("slip_vs_paper_pct") is not None]
+    slips = [q["slip_vs_paper_pct"] for q in ok]
+    return {"shadowed_fills": len(fills), "routes_ok": len(ok),
+            "avg_slip_pct": round(sum(slips) / len(slips), 3) if slips else None,
+            "worst_slip_pct": round(max(slips), 3) if slips else None,
+            "route_failures": sum(1 for q in fills if not q.get("route_ok")),
+            "test_quotes": sum(1 for q in qs if q.get("kind") == "test"),
+            "last": (qs[-1] if qs else None)}
+
+def quote_test():
+    """One-off shadow quote for each open position (token -> USDC), logged as kind=test. No trading."""
+    led = load_ledger()
+    for pos in led["positions"]:
+        shadow_quote("SELL", pos["symbol"], pos["mint"], pos["last_price"], usd_size=pos["cost_usd"],
+                     tokens=pos["tokens"], kind="test", paper_fill=fills_sell(pos["last_price"]))
+    lc = live_cost_summary()
+    for path in (DESK, LIVE_JSON, LIVE_JSON2):
+        try:
+            with open(path) as f: d = json.load(f)
+            d["live_cost"] = lc
+            save_json(path, d)
+        except Exception:
+            pass
+
 # ---------------------------------------------------------------- state
 def new_ledger():
     return {"version": 2, "mode": "PAPER", "start_balance": START_BAL, "cash": START_BAL,
@@ -395,6 +503,8 @@ def close_pos(led, pos, price, reason, tape, actions, forced_haircut=1.0):
     txt = f"SELL {pos['symbol']} @{price:.8g} size ${pos['cost_usd']:.2f} -> ${proceeds:.2f} PnL {pnl:+.2f} ({pnl_pct:+.1f}%) [{reason}]"
     actions.append(txt); tape.append({"t": iso(), "type": "SELL", "sym": pos["symbol"], "text": txt, "pnl": round(pnl, 2)})
     log(txt)
+    shadow_quote("SELL", pos["symbol"], pos["mint"], price, usd_size=pos["cost_usd"], tokens=pos["tokens"],
+                 kind="fill", paper_fill=fills_sell(price) * forced_haircut)
     return pnl
 
 def purge_expired(d):
@@ -440,7 +550,7 @@ def write_desk(led, cands, tape_new, prices, notes):
                        "pnl_pct": round((p["last_price"] * 0.99 * p["tokens"] / p["cost_usd"] - 1) * 100, 2)} for p in led["positions"]],
         "closed_count": len(led["closed"]), "wins": sum(1 for c in led["closed"] if c["pnl_usd"] > 0),
         "close_15m": bool(led.pop("_close_15m", False)),
-        "vetoes": led["vetoes"], "veto_list": [{"symbol": led.get("names", {}).get(m, m[:6] + "…"), "mint": m, "until": u} for m, u in sorted(led["vetoes"].items(), key=lambda kv: kv[1])], "tape": tape[-60:], "equity_points": pts, "notes": notes}
+        "vetoes": led["vetoes"], "veto_list": [{"symbol": led.get("names", {}).get(m, m[:6] + "…"), "mint": m, "until": u} for m, u in sorted(led["vetoes"].items(), key=lambda kv: kv[1])], "tape": tape[-60:], "equity_points": pts, "notes": notes, "live_cost": live_cost_summary()}
     save_json(DESK, desk)
     write_live(desk, led)
     return desk
@@ -527,6 +637,7 @@ def write_live(desk, led):
         "equity_points": desk.get("equity_points") or [],
         "notes": desk.get("notes") or [],
         "close_15m": bool(desk.get("close_15m")),
+        "live_cost": desk.get("live_cost") or live_cost_summary(),
     }
     save_json(LIVE_JSON, live)
     try:
@@ -677,6 +788,8 @@ def cycle(led):
         led["positions"].append(pos); prices[c["mint"]] = price
         txt = f"BUY {c['symbol']} @{price:.8g} size ${size:.2f} VOTE {c['vote_n']}/10 SL -{SL_PCT:.0f}% TP +{tp_pct:.0f}%"
         actions.append(txt); tape.append({"t": iso(), "type": "BUY", "sym": c["symbol"], "text": txt}); log(txt)
+        shadow_quote("BUY", c["symbol"], c["mint"], price, usd_size=size, tokens=tokens,
+                     kind="fill", paper_fill=fills_buy(price))
         c["decision"], c["why"] = "BOUGHT", f"TP +{tp_pct:.0f}% SL -{SL_PCT:.0f}%"
 
     # tape of every result
@@ -760,6 +873,8 @@ def main():
     args = sys.argv[1:]
     if "--report" in args:
         print_report(load_ledger()); return
+    if "--quote-test" in args:
+        quote_test(); print("QUOTE-TEST done\nACTIONS=0"); return
     lockf = open(LOCK, "w")
     try:
         fcntl.flock(lockf, fcntl.LOCK_EX | fcntl.LOCK_NB)

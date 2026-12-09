@@ -211,6 +211,7 @@ body::before{
       <div class="h"><span>BAKİYE · 24S</span><span id="curvePnl" style="font-family:var(--mono);font-style:normal"></span></div>
       <div style="flex:1;min-height:0" id="chart"></div>
       <div class="muted" id="curveMeta" style="margin-top:3px;display:flex;gap:10px;flex-wrap:wrap"></div>
+      <div class="muted livecost" id="liveCost" style="margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:9px"></div>
     </div>
     <div class="panel">
       <div class="h"><span>CANLI AKIŞ</span><em>en yeni altta</em></div>
@@ -413,6 +414,15 @@ function renderCurve(D){
   const cp = document.getElementById("curvePnl");
   cp.style.color = col;
   cp.textContent = `${sgn(pnl)}% başlangıçtan`;
+  const LC = D.live_cost || {};
+  const lcEl = document.getElementById("liveCost");
+  if (lcEl) {
+    const f = v => (v==null ? "—" : sgn(v,2) + "%");
+    const n = LC.shadowed_fills || 0;
+    lcEl.innerHTML = `<span style="color:var(--pink);font-weight:700;letter-spacing:.08em">CANLI MALİYET</span>` +
+      `<span>gölge ${n}</span><span>ort slip ${f(LC.avg_slip_pct)}</span><span>en kötü ${f(LC.worst_slip_pct)}</span>` +
+      `<span>rota yok ${LC.route_failures||0}</span>` + (LC.test_quotes ? `<span>test ${LC.test_quotes}</span>` : "");
+  }
   document.getElementById("curveMeta").innerHTML =
     `<span>nakit ${money(D.cash)}</span><span>kapanan ${D.closed_count||D.closed||0}</span><span>veto ${D.vetoCount|| (D.veto_list||[]).length || 0}</span>`;
   if(pts.length<1){ document.getElementById("chart").innerHTML=""; return; }

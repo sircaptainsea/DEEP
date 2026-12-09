@@ -48,6 +48,8 @@ jobs:
           if [ -f OFF ]; then echo "OFF present on main: trading skipped"
           elif [ "$ACTION" = run ]; then bash engine/run_cycles.sh
           fi
+          # one-off shadow test quote if no quote has been recorded yet (never trades)
+          if [ ! -s "$DESK_DIR/quotes.jsonl" ]; then DESK_DIR="$DESK_DIR" python3 engine/cycle.py --quote-test || true; fi
       - name: Commit state (amend single commit; retry)
         if: always()
         working-directory: state
@@ -57,6 +59,7 @@ jobs:
           git config user.name "deeppink-desk[bot]"
           git config user.email "deeppink-desk[bot]@users.noreply.github.com"
           git add ledger.json tape.jsonl log.txt desk.json live.json discover_cache.json
+          [ -f quotes.jsonl ] && git add quotes.jsonl
           git commit --amend -q -m "state $(date -u +%FT%TZ)"
           for i in 1 2 3 4; do
             git push -q --force origin HEAD:state && exit 0
